@@ -57,7 +57,7 @@ if (rsvpForm) {
     const formData = new FormData(rsvpForm);
     const drinks = formData.getAll("drinks");
 
-    const googleData = new FormData();
+    const googleData = new URLSearchParams();
     googleData.set(googleEntries.name, formData.get("name") || "");
     googleData.set(googleEntries.attendance, formData.get("attendance") || "");
     googleData.set(googleEntries.ceremony, formData.get("ceremony") || "");
