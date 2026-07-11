@@ -41,9 +41,11 @@ const googleFormUrl =
 const googleEntries = {
   name: "entry.419534871",
   attendance: "entry.777072135",
+  ceremony: "entry.988872508",
   guests: "entry.1136423020",
   transfer: "entry.1284808048",
   food: "entry.935269433",
+  drinks: "entry.1825693103",
   comment: "entry.330001805",
 };
 
@@ -55,19 +57,15 @@ if (rsvpForm) {
     const formData = new FormData(rsvpForm);
     const drinks = formData.getAll("drinks");
 
-    const extraComment = [
-      `Регистрация в 12:00: ${formData.get("ceremony") || "не указано"}`,
-      `Напитки: ${drinks.length ? drinks.join(", ") : "не указано"}`,
-      `Комментарий: ${formData.get("comment") || "не указано"}`,
-    ].join("\n");
-
     const googleData = new FormData();
     googleData.set(googleEntries.name, formData.get("name") || "");
     googleData.set(googleEntries.attendance, formData.get("attendance") || "");
+    googleData.set(googleEntries.ceremony, formData.get("ceremony") || "");
     googleData.set(googleEntries.guests, formData.get("guests") || "");
     googleData.set(googleEntries.transfer, formData.get("transfer") || "");
     googleData.set(googleEntries.food, formData.get("food") || "");
-    googleData.set(googleEntries.comment, extraComment);
+    drinks.forEach((drink) => googleData.append(googleEntries.drinks, drink));
+    googleData.set(googleEntries.comment, formData.get("comment") || "");
 
     submitButton.disabled = true;
     rsvpStatus.textContent = "Отправляем ответы...";
