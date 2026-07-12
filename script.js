@@ -43,7 +43,6 @@ const googleEntries = {
   attendance: "entry.777072135",
   ceremony: "entry.988872508",
   guests: "entry.1136423020",
-  transfer: "entry.1284808048",
   food: "entry.935269433",
   drinks: "entry.1825693103",
   comment: "entry.330001805",
@@ -62,7 +61,6 @@ if (rsvpForm) {
     googleData.set(googleEntries.attendance, formData.get("attendance") || "");
     googleData.set(googleEntries.ceremony, formData.get("ceremony") || "");
     googleData.set(googleEntries.guests, formData.get("guests") || "");
-    googleData.set(googleEntries.transfer, formData.get("transfer") || "");
     googleData.set(googleEntries.food, formData.get("food") || "");
     drinks.forEach((drink) => googleData.append(googleEntries.drinks, drink));
     googleData.set(googleEntries.comment, formData.get("comment") || "");
