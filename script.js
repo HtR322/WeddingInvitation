@@ -54,11 +54,33 @@ if (rsvpForm) {
 
     const submitButton = rsvpForm.querySelector('button[type="submit"]');
     const formData = new FormData(rsvpForm);
-    const drinks = formData.getAll("drinks");
+    const name = (formData.get("name") || "").toString().trim();
+    const attendance = formData.get("attendance");
+    const missing = [];
 
+    if (!name) {
+      missing.push("имя и фамилию");
+    }
+
+    if (!attendance) {
+      missing.push("ответ про присутствие 22 августа");
+    }
+
+    if (missing.length) {
+      rsvpStatus.classList.add("form-status--error");
+      rsvpStatus.textContent =
+        missing.length === 1
+          ? `Пожалуйста, укажите ${missing[0]}.`
+          : `Пожалуйста, укажите ${missing.join(" и ")}.`;
+      return;
+    }
+
+    rsvpStatus.classList.remove("form-status--error");
+
+    const drinks = formData.getAll("drinks");
     const googleData = new URLSearchParams();
-    googleData.set(googleEntries.name, formData.get("name") || "");
-    googleData.set(googleEntries.attendance, formData.get("attendance") || "");
+    googleData.set(googleEntries.name, name);
+    googleData.set(googleEntries.attendance, attendance || "");
     googleData.set(googleEntries.ceremony, formData.get("ceremony") || "");
     googleData.set(googleEntries.guests, formData.get("guests") || "");
     googleData.set(googleEntries.food, formData.get("food") || "");
@@ -78,6 +100,7 @@ if (rsvpForm) {
       rsvpForm.reset();
       rsvpStatus.textContent = "Спасибо! Ответы отправлены.";
     } catch (error) {
+      rsvpStatus.classList.add("form-status--error");
       rsvpStatus.textContent =
         "Не получилось отправить автоматически. Пожалуйста, заполните Google-форму по ссылке ниже.";
     } finally {

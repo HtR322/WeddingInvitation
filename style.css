@@ -643,11 +643,21 @@ fieldset.form-field label:first-of-type {
   color: rgba(255, 248, 234, 0.78);
 }
 
+.required-mark {
+  font-style: normal;
+  color: var(--gold);
+}
+
 .form-status {
   min-height: 24px;
   margin: 16px 0 0;
   text-align: center;
+  font-size: 14px;
   color: var(--gold);
+}
+
+.form-status--error {
+  color: #f0c9cf;
 }
 
 .form-note a,

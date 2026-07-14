@@ -268,14 +268,14 @@
       Ответ поможет нам спокойно подготовить ужин, рассадку, трансфер, проживание и другие важные детали.
     </p>
 
-    <form class="rsvp-form" id="rsvpForm">
+    <form class="rsvp-form" id="rsvpForm" novalidate>
       <label class="form-field">
-        <span>Ваше имя и фамилия</span>
+        <span>Ваше имя и фамилия <em class="required-mark">*</em></span>
         <input type="text" name="name" required />
       </label>
 
       <fieldset class="form-field">
-        <legend>Сможете ли вы быть с нами 22 августа?</legend>
+        <legend>Сможете ли вы быть с нами 22 августа? <em class="required-mark">*</em></legend>
         <label><input type="radio" name="attendance" value="— Да, с радостью буду" required /> Да, с радостью буду</label>
         <label><input type="radio" name="attendance" value="— К сожалению, не смогу" /> К сожалению, не смогу</label>
       </fieldset>
@@ -341,6 +341,6 @@
   </footer>
 
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
