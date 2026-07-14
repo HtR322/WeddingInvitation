@@ -135,6 +135,14 @@ body {
   text-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
 
+.hero__ampersand {
+  font-family: "Great Vibes", "Cormorant Garamond", serif;
+  font-weight: 400;
+  display: inline-block;
+  margin: 0 0.04em;
+  transform: translateY(0.06em);
+}
+
 
 /* Дата */
 .hero__date {
